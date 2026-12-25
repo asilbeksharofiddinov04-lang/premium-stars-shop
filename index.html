@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Premium va Stars</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:var(--tg-theme-bg-color,#fff);--fg:var(--tg-theme-text-color,#17142b);
+--box:var(--tg-theme-secondary-bg-color,#f0eefa);--hint:var(--tg-theme-hint-color,#77728f);--acc:#6c4cf1}
+*{box-sizing:border-box}
+body{margin:0;padding:20px 16px;background:var(--bg);color:var(--fg);font:16px system-ui,sans-serif}
+h1{font-size:28px;margin:0 0 16px}
+.tabs{display:flex;background:var(--box);border-radius:12px;padding:4px;margin-bottom:16px}
+.tabs button{flex:1;border:0;background:none;color:inherit;padding:10px;border-radius:9px;font:inherit}
+.tabs button.on{background:var(--acc);color:#fff}
+input{width:100%;padding:14px;margin-bottom:12px;border:2px solid transparent;border-radius:12px;background:var(--box);color:inherit;font:inherit}
+input:focus{outline:0;border-color:var(--acc)}
+label.plan{display:flex;gap:10px;padding:14px 4px;border-bottom:1px solid var(--box)}
+label.plan b{margin-left:auto}
+#total{font-size:36px;font-weight:700;margin:20px 0 12px}
+#buy{width:100%;padding:16px;border:0;border-radius:12px;background:var(--acc);color:#fff;font:600 17px system-ui}
+#err{color:var(--hint);min-height:20px}
+</style></head><body>
+<h1>⭐ Premium va Stars</h1>
+<div class="tabs"><button id="tp" class="on">Premium</button><button id="ts">Stars</button></div>
+<input id="user" placeholder="Kimga: @username" autocomplete="off">
+<div id="premium"></div>
+<div id="stars" hidden><input id="qty" type="number" min="50" max="10000" value="100" aria-label="Stars soni"></div>
+<div id="total"></div>
+<button id="buy">Buyurtma berish</button>
+<p id="err"></p>
+<script>
+const PREMIUM={3:170000,6:230000,12:400000}, STAR=250; // bot.py bilan bir xil bo'lsin
+const tg=window.Telegram.WebApp, $=id=>document.getElementById(id);
+let type="premium"; tg.ready(); tg.expand();
+const fmt=n=>n.toLocaleString("ru-RU")+" so'm";
+$("premium").innerHTML=Object.entries(PREMIUM).map(([m,p],i)=>
+ `<label class="plan"><input type="radio" name="m" value="${m}" style="width:auto;margin:0" ${i?"":"checked"}>${m} oy<b>${fmt(p)}</b></label>`).join("");
+const qty=()=>type==="premium"?+document.querySelector("[name=m]:checked").value:+$("qty").value;
+function update(){ $("total").textContent=fmt(type==="premium"?PREMIUM[qty()]:qty()*STAR) }
+function tab(t){type=t;$("premium").hidden=t!=="premium";$("stars").hidden=t!=="stars";
+ $("tp").className=t==="premium"?"on":"";$("ts").className=t==="stars"?"on":"";update()}
+$("tp").onclick=()=>tab("premium"); $("ts").onclick=()=>tab("stars");
+document.addEventListener("input",update); update();
+$("buy").onclick=()=>{
+ const u=$("user").value.trim().replace(/^@/,""), q=qty();
+ if(!/^\w{4,32}$/.test(u)) return $("err").textContent="To'g'ri username kiriting.";
+ if(type==="stars"&&!(Number.isInteger(q)&&q>=50&&q<=10000)) return $("err").textContent="Stars: 50 dan 10 000 gacha.";
+ tg.sendData(JSON.stringify({type,username:u,qty:q}));
+};
+</script></body></html>
