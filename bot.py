@@ -151,7 +151,7 @@ async def decide(c: CallbackQuery, bot: Bot):
         return await c.answer("Allaqachon hal qilingan")
     db.execute("UPDATE orders SET status=? WHERE id=?", (action, oid))
     db.commit()
-    text = "bajarildi ✅" if action == "done" else "rad etildi ❌ Admin bilan bog'laning."
+    text = "bajarildi ✅" if action == "done" else "rad etildi ❌ Admin bilan bog'laning: @abdulazizz444"
     await bot.send_message(row[0], f"Buyurtma #{oid} {text}")
     await c.message.edit_reply_markup(reply_markup=None)
     await c.answer("Saqlandi")
