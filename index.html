@@ -7,7 +7,8 @@
 :root{--bg:var(--tg-theme-bg-color,#fff);--fg:var(--tg-theme-text-color,#17142b);
 --box:var(--tg-theme-secondary-bg-color,#f0eefa);--hint:var(--tg-theme-hint-color,#77728f);--acc:#6c4cf1}
 *{box-sizing:border-box}
-body{margin:0;padding:20px 16px;background:var(--bg);color:var(--fg);font:16px system-ui,sans-serif}
+body{margin:0;padding:20px 16px;background:#050a2e url(bg.png) center top/cover no-repeat fixed;color:var(--fg);font:16px system-ui,sans-serif;min-height:100vh}
+.wrap{background:var(--bg);border-radius:20px;padding:20px 16px;max-width:520px;margin:0 auto;box-shadow:0 10px 40px rgba(0,0,0,.45)}
 h1{font-size:28px;margin:0 0 16px}
 .tabs{display:flex;background:var(--box);border-radius:12px;padding:4px;margin-bottom:16px}
 .tabs button{flex:1;border:0;background:none;color:inherit;padding:10px;border-radius:9px;font:inherit}
@@ -19,7 +20,7 @@ label.plan b{margin-left:auto}
 #total{font-size:36px;font-weight:700;margin:20px 0 12px}
 #buy{width:100%;padding:16px;border:0;border-radius:12px;background:var(--acc);color:#fff;font:600 17px system-ui}
 #err{color:var(--hint);min-height:20px}
-</style></head><body>
+</style></head><body><div class="wrap">
 <h1>⭐ Premium va Stars</h1>
 <div class="tabs"><button id="tp" class="on">Premium</button><button id="ts">Stars</button></div>
 <input id="user" placeholder="Kimga: @username" autocomplete="off">
@@ -28,6 +29,7 @@ label.plan b{margin-left:auto}
 <div id="total"></div>
 <button id="buy">Buyurtma berish</button>
 <p id="err"></p>
+</div>
 <script>
 const PREMIUM={3:170000,6:230000,12:400000}, STAR=250; // bot.py bilan bir xil bo'lsin
 const tg=window.Telegram.WebApp, $=id=>document.getElementById(id);
