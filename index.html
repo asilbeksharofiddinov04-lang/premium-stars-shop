@@ -101,14 +101,15 @@ label.plan .m{font-weight:600}
   <div class="foot">Buyurtmadan so'ng chek yuboriladi</div>
 </div>
 <script>
-const PREMIUM={3:170000,6:230000,12:400000}, STAR=250; // bot.py bilan bir xil bo'lsin
+const PREMIUM={3:1000,6:1500,12:2500}, STAR=250; // Premium: Telegram Stars narxi (bot.py bilan bir xil). Stars: so'm
 const tg=window.Telegram.WebApp, $=id=>document.getElementById(id);
 let type="premium"; tg.ready(); tg.expand();
 const fmt=n=>n.toLocaleString("ru-RU")+" so'm";
+const fmtStar=n=>n.toLocaleString("ru-RU")+" ⭐";
 $("premium").innerHTML=Object.entries(PREMIUM).map(([m,p],i)=>
- `<label class="plan"><input type="radio" name="m" value="${m}" ${i?"":"checked"}><span class="m">${m} oy</span><b>${fmt(p)}</b></label>`).join("");
+ `<label class="plan"><input type="radio" name="m" value="${m}" ${i?"":"checked"}><span class="m">${m} oy</span><b>${fmtStar(p)}</b></label>`).join("");
 const qty=()=>type==="premium"?+document.querySelector("[name=m]:checked").value:+$("qty").value;
-function update(){ $("total").textContent=fmt(type==="premium"?PREMIUM[qty()]:qty()*STAR) }
+function update(){ $("total").textContent=type==="premium"?fmtStar(PREMIUM[qty()]):fmt(qty()*STAR) }
 function tab(t){type=t;$("premium").hidden=t!=="premium";$("stars").hidden=t!=="stars";
  $("tp").className=t==="premium"?"on":"";$("ts").className=t==="stars"?"on":"";update()}
 $("tp").onclick=()=>tab("premium"); $("ts").onclick=()=>tab("stars");
